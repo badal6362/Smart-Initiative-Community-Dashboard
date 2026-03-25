@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Smart Community Initiatives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard">
+  <div class="bg-shape shape-a"></div>
+  <div class="bg-shape shape-b"></div>
+
+  <main class="container">
+    <header class="top-nav card reveal">
+      <div class="top-title">
+        <p class="tag">Web Technology Project</p>
+        <h1>Smart Community Initiatives</h1>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
+        <a class="nav-link" data-nav="initiatives" href="initiatives.html">Initiatives</a>
+        <a class="nav-link" data-nav="community" href="community.html">Community</a>
+        <a class="nav-link" data-nav="notifications" href="notifications.html">Notifications (<span id="notificationCount">0</span>)</a>
+        <a class="nav-link" data-nav="profile" href="profile.html">Profile</a>
+        <a class="nav-link" data-nav="settings" href="settings.html">Settings</a>
+        <a class="nav-link" data-nav="issues" href="issues.html">Issues</a>
+      </nav>
+      <div class="account-box">
+        <span id="currentUserBadge" class="user-chip">Guest</span>
+        <a class="mini-link" href="admin-login.html">Admin Login</a>
+        <a class="mini-link" href="public-login.html">Public Login</a>
+        <a class="mini-link" href="register.html">Register</a>
+        <button id="logoutBtn" class="mini-btn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="hero card reveal" style="--delay: 0.04s;">
+      <div>
+        <h2>Community Dashboard</h2>
+        <p class="subtitle">Overview of initiative progress, local impact, and upcoming actions.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="refreshBtn" class="btn">Refresh Data</button>
+        <button id="exportBtn" class="btn btn-secondary">Export Report</button>
+      </div>
+    </section>
+
+    <section class="stats reveal" style="--delay: 0.08s;">
+      <article class="card stat-box">
+        <p>Total Initiatives</p>
+        <h2 id="totalInitiatives">0</h2>
+      </article>
+      <article class="card stat-box">
+        <p>Active Projects</p>
+        <h2 id="activeProjects">0</h2>
+      </article>
+      <article class="card stat-box">
+        <p>Completed</p>
+        <h2 id="completedProjects">0</h2>
+      </article>
+      <article class="card stat-box">
+        <p>Community Volunteers</p>
+        <h2 id="volunteers">0</h2>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="card panel reveal" style="--delay: 0.12s;">
+        <div class="panel-head">
+          <h3>Top Initiative Snapshot</h3>
+          <span id="syncStatus" class="muted">Status: Ready</span>
+        </div>
+        <div id="overviewInitiatives" class="initiative-list"></div>
+      </article>
+
+      <article class="card panel reveal" style="--delay: 0.16s;">
+        <div class="panel-head">
+          <h3>Recent Notifications</h3>
+        </div>
+        <ul id="recentNotifications" class="issue-list"></ul>
+      </article>
+
+      <article class="card panel reveal" style="--delay: 0.18s;">
+        <div class="panel-head">
+          <h3>Upcoming Community Actions</h3>
+        </div>
+        <ul id="actionList" class="action-list"></ul>
+      </article>
+
+      <article class="card panel full reveal" style="--delay: 0.2s;">
+        <div class="panel-head">
+          <h3>Area-Wise Impact Scores</h3>
+        </div>
+        <div id="impactGrid" class="impact-grid"></div>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

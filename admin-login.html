@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | Smart Community Initiatives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="admin-login">
+  <div class="bg-shape shape-a"></div>
+  <div class="bg-shape shape-b"></div>
+  <main class="container auth-container">
+    <section class="card panel reveal">
+      <div class="panel-head"><h2>Admin Login</h2></div>
+      <p class="muted">Use admin account to manage system-level updates.</p>
+      <form id="adminLoginForm" class="issue-form">
+        <input id="adminEmail" type="email" placeholder="Admin email" required />
+        <input id="adminPassword" type="password" placeholder="Password" required />
+        <button class="btn" type="submit">Login as Admin</button>
+      </form>
+      <p class="muted">Default: `admin@smicd.org` / `admin123`</p>
+      <div class="hero-actions">
+        <a class="mini-link" href="public-login.html">Public Login</a>
+        <a class="mini-link" href="register.html">Register</a>
+        <a class="mini-link" href="index.html">Back to Dashboard</a>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Initiatives | Smart Community Initiatives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="initiatives">
+  <div class="bg-shape shape-a"></div>
+  <div class="bg-shape shape-b"></div>
+  <main class="container">
+    <header class="top-nav card reveal">
+      <div class="top-title">
+        <p class="tag">Web Technology Project</p>
+        <h1>Initiative Management</h1>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-link" data-nav="dashboard" href="index.html">Dashboard</a>
+        <a class="nav-link" data-nav="initiatives" href="initiatives.html">Initiatives</a>
+        <a class="nav-link" data-nav="community" href="community.html">Community</a>
+        <a class="nav-link" data-nav="notifications" href="notifications.html">Notifications (<span id="notificationCount">0</span>)</a>
+        <a class="nav-link" data-nav="profile" href="profile.html">Profile</a>
+        <a class="nav-link" data-nav="settings" href="settings.html">Settings</a>
+        <a class="nav-link" data-nav="issues" href="issues.html">Issues</a>
+      </nav>
+      <div class="account-box">
+        <span id="currentUserBadge" class="user-chip">Guest</span>
+        <a class="mini-link" href="admin-login.html">Admin Login</a>
+        <a class="mini-link" href="public-login.html">Public Login</a>
+        <a class="mini-link" href="register.html">Register</a>
+        <button id="logoutBtn" class="mini-btn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="hero card reveal" style="--delay: 0.04s;">
+      <div>
+        <h2>Track and Update Initiatives</h2>
+        <p class="subtitle">Search, filter, add new initiatives, and refresh progress.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="refreshBtn" class="btn">Refresh Progress</button>
+        <button id="exportBtn" class="btn btn-secondary">Export Report</button>
+      </div>
+    </section>
+
+    <section class="stats reveal" style="--delay: 0.08s;">
+      <article class="card stat-box"><p>Total Initiatives</p><h2 id="totalInitiatives">0</h2></article>
+      <article class="card stat-box"><p>Active Projects</p><h2 id="activeProjects">0</h2></article>
+      <article class="card stat-box"><p>Completed</p><h2 id="completedProjects">0</h2></article>
+      <article class="card stat-box"><p>Community Volunteers</p><h2 id="volunteers">0</h2></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="card panel full reveal" style="--delay: 0.12s;">
+        <div class="panel-head">
+          <h3>Professional Controls</h3>
+          <span id="syncStatus" class="muted">Status: Ready</span>
+        </div>
+        <div class="control-grid">
+          <div class="control-block">
+            <label for="initiativeSearch">Search Initiatives</label>
+            <input id="initiativeSearch" type="text" placeholder="Search by name..." />
+          </div>
+          <div class="control-block">
+            <label for="initiativeFilter">Progress Filter</label>
+            <select id="initiativeFilter">
+              <option value="all">All</option>
+              <option value="high">High (&gt;= 75%)</option>
+              <option value="mid">Medium (50% - 74%)</option>
+              <option value="low">Low (&lt; 50%)</option>
+            </select>
+          </div>
+          <div class="control-block">
+            <label for="initiativeStatusFilter">Status Filter</label>
+            <select id="initiativeStatusFilter">
+              <option value="all">All Status</option>
+              <option value="planned">Planned</option>
+              <option value="ongoing">Ongoing</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="control-block">
+            <label for="initiativeSort">Sort By</label>
+            <select id="initiativeSort">
+              <option value="default">Default</option>
+              <option value="high-low">Progress High to Low</option>
+              <option value="low-high">Progress Low to High</option>
+              <option value="name-asc">Name A-Z</option>
+              <option value="name-desc">Name Z-A</option>
+            </select>
+          </div>
+          <div class="control-block">
+            <label>&nbsp;</label>
+            <button id="resetInitiativeFiltersBtn" class="btn btn-secondary" type="button">Reset Filters</button>
+          </div>
+          <form id="initiativeForm" class="inline-form" autocomplete="off">
+            <input id="initiativeName" type="text" placeholder="New initiative name" required />
+            <input id="initiativeProgress" type="number" min="0" max="100" placeholder="Progress %" required />
+            <button class="btn" type="submit">Add Initiative</button>
+          </form>
+          <p id="initiativeAdminInfo" class="muted admin-note"></p>
+        </div>
+      </article>
+      <article class="card panel full reveal" style="--delay: 0.16s;">
+        <div class="panel-head">
+          <h3>Initiative Progress</h3>
+          <span id="initiativeStatusSummary" class="muted">Planned: 0 | Ongoing: 0 | Completed: 0</span>
+        </div>
+        <div id="initiativeList" class="initiative-list"></div>
+      </article>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

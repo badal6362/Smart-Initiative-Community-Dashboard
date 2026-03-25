@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration | Smart Community Initiatives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="register">
+  <div class="bg-shape shape-a"></div>
+  <div class="bg-shape shape-b"></div>
+  <main class="container auth-container">
+    <section class="card panel reveal">
+      <div class="panel-head"><h2>Public Registration</h2></div>
+      <p class="muted">Create a public account to access community features.</p>
+      <form id="registerForm" class="issue-form">
+        <input id="registerName" type="text" placeholder="Full name" required />
+        <input id="registerEmail" type="email" placeholder="Email address" required />
+        <input id="registerPassword" type="password" minlength="6" placeholder="Password (min 6 chars)" required />
+        <button class="btn" type="submit">Create Account</button>
+      </form>
+      <div class="hero-actions">
+        <a class="mini-link" href="public-login.html">Public Login</a>
+        <a class="mini-link" href="admin-login.html">Admin Login</a>
+        <a class="mini-link" href="index.html">Back to Dashboard</a>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
